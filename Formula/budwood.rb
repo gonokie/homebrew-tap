@@ -1,8 +1,8 @@
 class Budwood < Formula
   desc "Run Android's userspace on Apple silicon Macs, without a Linux kernel"
   homepage "https://github.com/gonokie/budwood"
-  url "https://github.com/gonokie/budwood/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "fa2f59790bead3b5e328d275e794189b0570002b7a6f85383367027c15268763"
+  url "https://github.com/gonokie/budwood/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
+  sha256 "044dfcb24d0e0ae01a4e1f1fe9d261b40310eac5744a8ea30222ef1eda143bc9"
   license "Apache-2.0"
   head "https://github.com/gonokie/budwood.git", branch: "main"
 
@@ -19,8 +19,10 @@ class Budwood < Formula
   end
 
   test do
-    # A --HEAD build is versioned by commit, so match the crate's version.
-    assert_match(/^budwood \d+\.\d+\.\d+$/, shell_output("#{bin}/budwood --version"))
+    # A --HEAD build is versioned by commit, so match the crate's version,
+    # which may carry a pre-release suffix (0.1.0-alpha.1).
+    assert_match(/^budwood \d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/,
+                 shell_output("#{bin}/budwood --version"))
     assert_match "com.apple.security.hypervisor",
                  shell_output("codesign --display --entitlements - #{bin}/budwood 2>&1")
   end
