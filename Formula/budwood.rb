@@ -1,8 +1,8 @@
 class Budwood < Formula
   desc "Run Android's userspace on Apple silicon Macs, without a Linux kernel"
   homepage "https://github.com/gonokie/budwood"
-  url "https://github.com/gonokie/budwood/archive/refs/tags/v0.1.0-alpha.1.tar.gz"
-  sha256 "044dfcb24d0e0ae01a4e1f1fe9d261b40310eac5744a8ea30222ef1eda143bc9"
+  url "https://github.com/gonokie/budwood/archive/refs/tags/v0.1.0-alpha.2.tar.gz"
+  sha256 "14b3b8cdeffc6742cf9d1f36c4751ea122f7e771a3e84fcf0ec1d2567d9924a8"
   license "Apache-2.0"
   head "https://github.com/gonokie/budwood.git", branch: "main"
 
